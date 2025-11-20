@@ -1,0 +1,13 @@
+---
+- name: Configure BIG-IP system
+  hosts: bigip1
+  connection: local
+  gather_facts: false
+
+  roles:
+    - configure_banners
+    - ntp_configuration
+    - console_logging
+    - local_passwd_configuration
+    #- syslog_configuration
+    #- ssh_configuration

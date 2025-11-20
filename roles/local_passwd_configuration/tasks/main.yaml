@@ -1,0 +1,33 @@
+---
+- name: Configure Lockout Duration
+  f5networks.f5_modules.bigip_command:
+    commands:
+      - 'modify auth password-policy lockout-duration {{ password_policy.lockout_duration }} '
+    provider: "{{ provider }}"
+  delegate_to: localhost
+  register: lockout_duration_output
+
+- name: Display Lockout Duration
+  debug:
+    var: lockout_duration_output.stdout_lines
+
+- name: Configure password policy settings
+  f5networks.f5_modules.bigip_password_policy:
+    max_duration: "{{ password_policy.max_duration }}"
+    min_duration: "{{ password_policy.min_duration }}"
+    max_login_failures: "{{ password_policy.max_login_failures }}"
+    expiration_warning: "{{ password_policy.expiration_warning }}"
+    min_length: "{{ password_policy.min_length }}"
+    password_memory: "{{ password_policy.password_memory }}"
+    policy_enforcement: "{{ password_policy.policy_enforcement }}"
+    required_lowercase: "{{ password_policy.required_lowercase }}"
+    required_numeric: "{{ password_policy.required_numeric }}"
+    required_special: "{{ password_policy.required_special }}"
+    required_uppercase: "{{ password_policy.required_uppercase }}"
+    provider: "{{ provider }}"
+
+- name: Set password.difok database value
+  f5networks.f5_modules.bigip_sys_db:
+    key: "password.difok"
+    value: "{{ password_policy.difok }}"
+    provider: "{{ provider }}"

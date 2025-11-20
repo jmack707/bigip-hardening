@@ -1,0 +1,36 @@
+---
+- name: Set GUI Banner
+  f5networks.f5_modules.bigip_sys_global:
+    gui_setup: false
+    banner_text: "{{ gui_banner_text }}"
+    console_timeout: "{{ console_inactivity_timeout }}"
+    provider: "{{ provider }}"
+
+
+- name: HTTPD Setting
+  f5networks.f5_modules.bigip_device_httpd:
+    max_clients: "{{ httpd_max_clients }}"
+    auth_pam_idle_timeout: "{{ pam_idle_timeout }}"
+    auth_pam_dashboard_timeout: "{{ pam_dashboard_timeout }}"
+    redirect_http_to_https: "{{ redirect_http_to_https }}"
+    provider: "{{ provider }}"
+
+- name: Set SSH Banner
+  f5networks.f5_modules.bigip_device_sshd:
+    banner_text: "{{ ssh_banner_text }}"
+    banner: enabled
+    inactivity_timeout: "{{ ssh_inactivity_timer }}"
+    allow: "{{ ssh_allow }}"
+    provider: "{{ provider }}"
+
+- name: Update global CLI settings
+  f5networks.f5_modules.bigip_command:
+    commands:
+      - 'modify cli global-settings idle-timeout {{ cli_global_idle_timeout }}'
+    provider: "{{ provider }}" # Assuming 'provider' is defined in your vars
+  delegate_to: localhost
+  register: tmsh_output
+
+- name: Display Global CLI output
+  debug:
+    var: tmsh_output.stdout_lines

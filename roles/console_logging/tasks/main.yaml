@@ -1,0 +1,40 @@
+---
+- name: Set TMM OS log level to informational
+  f5networks.f5_modules.bigip_sys_daemon_log_tmm:
+    os_log_level: "informational"
+    provider: "{{ provider }}"
+
+- name: Set TMM SSL log level to informational
+  f5networks.f5_modules.bigip_sys_daemon_log_tmm:
+    ssl_log_level: "informational"
+    provider: "{{ provider }}"
+
+- name: Enable MCPD Audit
+  f5networks.f5_modules.bigip_command:
+    commands:
+      - 'modify sys daemon-log-settings mcpd audit enabled'
+    provider: "{{ provider }}"
+  delegate_to: localhost
+  register: mcpd_audit_output
+
+- name: Display MCPD Audit Enable
+  debug:
+    var: mcpd_audit_output.stdout_lines
+
+- name: Enable MCPD Log Level Notice
+  f5networks.f5_modules.bigip_command:
+    commands:
+      - 'modify sys daemon-log-settings mcpd log-level notice'
+    provider: "{{ provider }}"
+  delegate_to: localhost
+  register: mcpd_log_level_output
+
+- name: Display MCPD Log Level
+  debug:
+    var: mcpd_log_level_output.stdout_lines
+
+- name: Set SYS DB Log.ssl.level
+  f5networks.f5_modules.bigip_sys_db:
+    key: log.ssl.level
+    value: informational
+    provider: "{{ provider }}"

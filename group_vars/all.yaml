@@ -1,0 +1,56 @@
+provider:
+  server: "{{ ansible_host }}"   # BIG-IP host
+  user: "{{ ansible_user }}"     # Authentication username
+  password: "{{ ansible_password }}" # Authentication password
+  validate_certs: false          # Disable HTTPS certificate validation
+
+
+
+## BIG-IP Variables ##
+############################################################
+
+#Limit Concurent GUI Session (range 10 - 256 )
+httpd_max_clients: 10
+
+
+#HTTPD/TMSH
+pam_idle_timeout: 600
+pam_dashboard_timeout: true
+redirect_http_to_https: false
+
+console_inactivity_timeout: 600
+cli_global_idle_timeout: 10
+
+#SSHD
+ssh_inactivity_timer: 600
+ssh_allow: "all"
+
+#Logon Consent Banner
+ssh_banner_text: "Authorized access only. Any activity will be logged and monitored."
+gui_banner_text: "Unauthorized access is prohibited. Violators will be prosecuted."
+
+#NTP/Timezome
+time_zone: "UTC"
+ntp_servers:
+  - "10.1.10.1"
+  - "10.1.10.2"
+
+syslog_remote_server: "10.1.10.87"
+syslog_port: 514
+
+
+# Local Password Policy
+password_policy:
+  lockout_duration: 900
+  max_duration: 60
+  min_duration: 1
+  max_login_failures: 3
+  expiration_warning: 7
+  min_length: 15
+  password_memory: 5
+  policy_enforcement: true
+  required_lowercase: 1
+  required_numeric: 1
+  required_special: 1
+  required_uppercase: 1
+  difok: 8
