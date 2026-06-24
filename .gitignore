@@ -1,3 +1,12 @@
 .vscode
 .ansible
-ansible-navigator.log
+*.log
+*.retry
+*.tmp
+
+# Vault / secrets — never commit plaintext credentials.
+# group_vars/vault.yaml must be ansible-vault-encrypted before committing
+# (force-add the encrypted file with: git add -f group_vars/vault.yaml).
+group_vars/vault.yaml
+vault-password*
+.vault_pass*

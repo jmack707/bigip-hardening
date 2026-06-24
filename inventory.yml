@@ -1,9 +1,11 @@
 all:
   vars:
-    ansible_user: admin
-    ansible_password: bigip123
+    # Credentials are supplied via an Ansible Vault file (see group_vars/vault.yaml.example)
+    # or the environment. Never hardcode secrets here.
+    ansible_user: "{{ vault_ansible_user }}"
+    ansible_password: "{{ vault_ansible_password }}"
     ansible_port: 443
-    validate_certs: false
+    validate_certs: true
 
   hosts:
     bigip1:

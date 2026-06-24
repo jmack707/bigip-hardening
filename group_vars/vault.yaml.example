@@ -1,0 +1,20 @@
+---
+# ---------------------------------------------------------------------------
+# Ansible Vault credentials for the BIG-IP management connection.
+#
+# SETUP:
+#   1. Copy this file to group_vars/vault.yaml
+#        cp group_vars/vault.yaml.example group_vars/vault.yaml
+#   2. Fill in the real values below.
+#   3. Encrypt it BEFORE committing:
+#        ansible-vault encrypt group_vars/vault.yaml
+#   4. Run playbooks with: ansible-navigator run playbook.yml --ask-vault-pass
+#        (or configure a vault password file / env var)
+#
+# group_vars/vault.yaml is gitignored to prevent committing it in plaintext.
+# Once it is ansible-vault-encrypted, you may force-add it:
+#        git add -f group_vars/vault.yaml
+# ---------------------------------------------------------------------------
+
+vault_ansible_user: "admin"
+vault_ansible_password: "CHANGE_ME_use_a_strong_unique_password"

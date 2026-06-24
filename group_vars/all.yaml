@@ -1,8 +1,8 @@
 provider:
   server: "{{ ansible_host }}"   # BIG-IP host
   user: "{{ ansible_user }}"     # Authentication username
-  password: "{{ ansible_password }}" # Authentication password
-  validate_certs: false          # Disable HTTPS certificate validation
+  password: "{{ ansible_password }}" # Authentication password (from Vault)
+  validate_certs: true           # Validate the BIG-IP management TLS certificate
 
 
 
@@ -16,14 +16,18 @@ httpd_max_clients: 10
 #HTTPD/TMSH
 pam_idle_timeout: 600
 pam_dashboard_timeout: true
-redirect_http_to_https: false
+redirect_http_to_https: true
 
 console_inactivity_timeout: 600
 cli_global_idle_timeout: 10
 
 #SSHD
 ssh_inactivity_timer: 600
-ssh_allow: "all"
+# Restrict SSH management access to trusted management subnets/hosts.
+# Do NOT use "all" — that exposes SSH to every source. Replace with your
+# management network(s), e.g. ["10.1.10.0/24"].
+ssh_allow:
+  - "10.0.0.0/8"
 
 #Logon Consent Banner
 ssh_banner_text: "Authorized access only. Any activity will be logged and monitored."
